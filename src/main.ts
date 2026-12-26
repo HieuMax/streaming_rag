@@ -1,10 +1,29 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule, ObserveInstrument } from './app.module.js';
+import { env } from './env.js';
+import { Logger } from '@nestjs/common';
+import { buildSwagger } from './swagger.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
   });
-  await app.listen(process.env.PORT ?? 3000);
+
+  app.setGlobalPrefix(env.APP_PREFIX)
+  Logger.debug('env', env)
+
+  if (env.SWAGGER_PATH) {
+    buildSwagger(app)
+  }
+
+  await app.listen(env.PORT, env.APP_HOST);
+
+  const url = await app.getUrl()
+  console.log(url)
+  Logger.debug(`Server is running on: ${url}${env.APP_PREFIX}`, "Server")
+  if (env.SWAGGER_PATH) {
+    Logger.debug(`Swagger is running on: ${url}${env.SWAGGER_PATH}`, "Server")
+  }
+
 }
 await bootstrap();

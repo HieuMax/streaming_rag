@@ -8,7 +8,6 @@ export const buildSwagger = async (app: INestApplication) => {
         .setTitle(env.APP_TITLE)
         .setDescription(env.SWAGGER_DESCRIPTION)
         .setVersion(env.SWAGGER_VERSION)
-        .addTag(env.SWAGGER_TAG)
         .addBearerAuth({ type: 'apiKey', in: 'header', name: 'Authorization' })
         .build()
 

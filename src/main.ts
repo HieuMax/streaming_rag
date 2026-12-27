@@ -10,10 +10,9 @@ async function bootstrap() {
   });
 
   app.setGlobalPrefix(env.APP_PREFIX)
-  Logger.debug('env', env)
 
   if (env.SWAGGER_PATH) {
-    buildSwagger(app)
+    await buildSwagger(app)
   }
 
   await app.listen(env.PORT, env.APP_HOST);

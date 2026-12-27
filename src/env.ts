@@ -1,4 +1,4 @@
-import { port, str } from "envalid";
+import { num, port, str } from "envalid";
 import { defineEnv } from "./libs/nestjs-config/env.js";
 import path from "path";
 
@@ -11,10 +11,17 @@ export const env = defineEnv(
         /* 
             SWAGGER
         */
-        SWAGGER_PATH: str({ default: '/docs ' }),
+        SWAGGER_PATH: str({ default: '/docs' }),
         SWAGGER_DESCRIPTION: str({ default: "Streaming RAG" }),
         SWAGGER_VERSION: str({ default: "1.0" }),
-        SWAGGER_TAG: str({ default: "Streaming RAG" }),
+
+        /*
+            DATABASe
+        */
+        DB_URL: str({ default: "postgresql://postgres:password@localhost:5432/mydb" }),
+        DB_MAX_CONN: num({ default: 20 }),
+        DB_IDLE_TIMEOUT: num({ default: 30000 }),
+        DB_CONN_TIMEOUT: num({ default: 2000 })
     },
     {
         root: path.join(process.cwd(), 'env')

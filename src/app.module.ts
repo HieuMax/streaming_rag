@@ -5,6 +5,8 @@ import { AppService } from './app.service.js';
 import { DatabaseModule } from './database/database.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { TicketsModule } from './modules/tickets/tickets.module.js';
+import { UserModule } from './modules/users/user.module.js';
+import { env } from './env.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -14,13 +16,14 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     // telemetry, alarms, and more — out of the box. Sign up at https://observe.nestjs.com,
     // then run `npx @nestjs/observe link` to write your key pair into .env.
     ObserveModule.forRoot({
-      appKey: process.env.OBSERVE_APP_KEY ?? 'YOUR_APP_KEY',
-      appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
+      appKey: env.OBSERVE_APP_KEY,
+      appSecret: env.OBSERVE_APP_SECRET,
       serviceId: 'streaming_rag',
     }),
     DatabaseModule,
     AuthModule,
     TicketsModule,
+    UserModule
   ],
   controllers: [AppController],
   providers: [AppService],

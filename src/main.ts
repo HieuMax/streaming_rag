@@ -10,7 +10,7 @@ async function bootstrap() {
   });
 
   app.setGlobalPrefix(env.APP_PREFIX)
-
+  app.enableShutdownHooks();
   if (env.SWAGGER_PATH) {
     await buildSwagger(app)
   }

@@ -7,6 +7,7 @@ export const databaseOptions = {
   url: env.DB_URL,
   synchronize: false,
   migrations: [join(import.meta.dirname, 'migrations', '*{.ts,.js}')],
+  migrationsRun: false,
   extra: {
     max: env.DB_MAX_CONN,
     idleTimeoutMillis: env.DB_IDLE_TIMEOUT,

@@ -1,7 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule, ObserveInstrument } from './app.module.js';
 import { env } from './env.js';
-import { Logger } from '@nestjs/common';
+import { Logger, ValidationPipe } from '@nestjs/common';
 import { buildSwagger } from './swagger.js';
 
 async function bootstrap() {
@@ -10,6 +10,7 @@ async function bootstrap() {
   });
 
   app.setGlobalPrefix(env.APP_PREFIX)
+  app.useGlobalPipes(new ValidationPipe({ whitelist: true }))
   app.enableShutdownHooks();
   if (env.SWAGGER_PATH) {
     await buildSwagger(app)

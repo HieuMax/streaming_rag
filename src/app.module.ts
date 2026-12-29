@@ -23,7 +23,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     DatabaseModule,
     AuthModule,
     TicketsModule,
-    UserModule
+    UserModule,
   ],
   controllers: [AppController],
   providers: [AppService],

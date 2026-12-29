@@ -1,12 +1,7 @@
-import { makeValidator, num, port, str } from "envalid";
+import { num, port, str } from "envalid";
 import { defineEnv } from "./libs/nestjs-config/env.js";
 import path from "path";
-
-// Durations like "15m", "1h", "7d"
-const duration = makeValidator<`${number}${"ms" | "s" | "m" | "h" | "d" | "w"}`>((input) => {
-    if (!/^\d+(ms|s|m|h|d|w)$/.test(input)) throw new Error("Expected a duration like 15m, 1h or 7d");
-    return input as `${number}${"ms" | "s" | "m" | "h" | "d" | "w"}`;
-});
+import type { Duration } from "./libs/utils/index.js";
 
 export const env = defineEnv(
     {
@@ -34,7 +29,7 @@ export const env = defineEnv(
         */
         // HS256 needs at least 32 bytes: openssl rand -base64 32
         JWT_SECRET: str({ devDefault: "dev-only-secret-change-me-0123456789abcdef" }),
-        JWT_TTL: duration({ default: "1h" }),
+        JWT_TTL: str<Duration>({ default: "1h" }),
 
         /*
             OBSERVE

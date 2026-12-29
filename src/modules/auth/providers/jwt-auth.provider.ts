@@ -1,28 +1,33 @@
 import { Injectable } from "@nestjs/common";
-import { InjectRepository } from "@nestjs/typeorm";
 import { AuthenticationRegistry, JwtBearerProvider, type JwtClaims } from "@nestjs/authentication";
-import { Repository } from "typeorm";
-import { User } from "../../users/entities/user.entity.js";
+import { isUserRole } from "../../users/entities/user.entity.js";
+import type { AuthUser } from "../interfaces/auth-user.interface.js";
+import { TokenRevocationService } from "../services/token-revocation.service.js";
 
 declare module '@nestjs/authentication' {
     interface AuthenticationTypes {
-        user: User;
+        user: AuthUser;
         refreshTokens: false;
     }
 }
 
-/** Reads `Authorization: Bearer <token>` and loads the user on every request. */
 @Injectable()
-export class JwtAuth extends JwtBearerProvider<User> {
+export class JwtAuth extends JwtBearerProvider<AuthUser> {
     constructor(
-        @InjectRepository(User) private readonly usersRepository: Repository<User>,
+        private readonly tokenRevocation: TokenRevocationService,
         registry: AuthenticationRegistry,
     ) {
         super()
         registry.registerProvider(this)
     }
 
-    validate({ sub }: JwtClaims) {
-        return sub ? this.usersRepository.findOneBy({ id: sub }) : null
+    validate({ sub, role, iat }: JwtClaims): AuthUser | null {
+        if (!sub || !isUserRole(role)) {
+            return null
+        }
+        if (this.tokenRevocation.isTokenRevoked(sub, iat)) {
+            return null
+        }
+        return { id: sub, role }
     }
 }

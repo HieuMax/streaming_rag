@@ -36,7 +36,10 @@ describe('AuthService.login', () => {
     expect(findOne).toHaveBeenCalledWith(
       expect.objectContaining({ where: { email: user.email } }),
     );
-    expect(tokens.issue).toHaveBeenCalledWith('user-1', { method: 'password' });
+    expect(tokens.issue).toHaveBeenCalledWith('user-1', {
+      method: 'password',
+      claims: { role: UserRole.AGENT },
+    });
   });
 
   it('returns null for a wrong password', async () => {

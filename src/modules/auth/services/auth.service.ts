@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import { PasswordHasher, TokenService } from "@nestjs/authentication";
+import { AccessTokenResult, PasswordHasher, TokenService } from "@nestjs/authentication";
 import { BaseService } from "../../base/base.service.js";
 import { Repository } from "typeorm";
 import { User } from "../../users/entities/user.entity.js";
@@ -16,21 +16,18 @@ export class AuthService extends BaseService<User>{
         super(usersRepository)
     }
 
-    /** The access token, or null when the email or the password is wrong. */
-    async login(auth: AuthDto) {
-        // passwordHash is `select: false` on the entity, so ask for it explicitly
+    async login(auth: AuthDto): Promise<AccessTokenResult | null> {
         const user = await this.usersRepository.findOne({
             where: { email: auth.email },
             select: { id: true, email: true, role: true, passwordHash: true },
         })
 
-        // Always verify, even with no user: verify() then checks a dummy hash,
-        // so an unknown email takes as long as a wrong password
+        // Security: Keep the response time the same whether the user is found or not found
         const valid = await this.passwordHasher.verify(auth.password, user?.passwordHash)
         if (!valid || !user) {
             return null
         }
 
-        return this.tokens.issue(user.id, { method: 'password' })
+        return this.tokens.issue(user.id, { method: 'password', claims: { role: user.role } })
     }
 }

@@ -1,6 +1,6 @@
 import { DeepPartial, FindManyOptions, FindOptionsWhere, Repository } from "typeorm";
-import { IBaseService } from "./interfaces/base-service.interface";
-import { IBase } from "./interfaces/base.interface";
+import { IBaseService } from "./interfaces/base-service.interface.js";
+import { IBase } from "./interfaces/base.interface.js";
 import { Injectable } from "@nestjs/common";
 
 @Injectable()

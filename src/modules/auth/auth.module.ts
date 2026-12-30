@@ -28,7 +28,6 @@ import { durationToMs } from '../../libs/utils/index.js';
             useFactory: () => new TokenRevocationService(durationToMs(env.JWT_TTL)),
         },
     ],
-    // Call revokeAllTokensOfUser() wherever a user is deleted, locked or changes role
     exports: [TokenRevocationService],
 })
 export class AuthModule {}

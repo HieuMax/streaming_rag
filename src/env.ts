@@ -29,7 +29,7 @@ export const env = defineEnv(
         */
         // HS256 needs at least 32 bytes: openssl rand -base64 32
         JWT_SECRET: str({ devDefault: "dev-only-secret-change-me-0123456789abcdef" }),
-        JWT_TTL: str<Duration>({ default: "1h" }),
+        JWT_TTL: str<Duration>({ default: "10s" }),
 
         /*
             OBSERVE
